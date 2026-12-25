@@ -23,6 +23,14 @@ The project combines a 2 MHz bench implementation with a configurable I/Q board 
 
 The [hardware package](hardware/configurable/README.md) includes the schematic, routed PCB, board renders, component list and control interface.
 
+<p align="center">
+  <img src="assets/dsss-trainer-concept.jpg" width="40%" alt="DSSS trainer concept with front-panel controls">
+  &nbsp;
+  <img src="assets/dsss-breadboard.jpg" width="30%" alt="DSSS breadboard prototype on the laboratory bench">
+  <br>
+  <sub>DSSS trainer concept (left) and breadboard prototype (right)</sub>
+</p>
+
 ## Explore the project
 
 | Topic | Open |
