@@ -35,6 +35,17 @@ class CDMATests(unittest.TestCase):
         self.assertGreater(matched["errors"], decorrelated["errors"])
         self.assertLess(mmse["errors"], matched["errors"])
 
+    def test_phase_collision_is_not_decorrelatable(self):
+        codes = signatures(2, "pn_shift", -3)
+        np.testing.assert_array_equal(codes[0], codes[1])
+        with self.assertRaisesRegex(ValueError, "independent"):
+            detect(np.ones((1, 31)), codes, "decorrelator")
+
+    def test_nonfinite_noise_cannot_produce_a_ber(self):
+        for key in ("ebn0_db", "jammer_db"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                trial(**{key: np.nan})
+
     def test_bad_inputs(self):
         with self.assertRaises(ValueError): signatures(17)
         with self.assertRaises(ValueError): signatures(2, "unknown")

@@ -59,6 +59,9 @@ def detect(rx: np.ndarray, codes: np.ndarray, method: str = "matched", ebn0_db: 
     if method == "matched":
         soft = projection
     elif method == "decorrelator":
+        # A cyclic shift can put two users on the same signature.
+        if np.linalg.matrix_rank(c) < len(c):
+            raise ValueError("Decorrelator requires linearly independent signatures")
         soft = np.linalg.solve(gram, projection.T).T
     elif method == "mmse":
         if not np.isfinite(ebn0_db):
@@ -78,6 +81,8 @@ def trial(users=4, family="pn_shift", chip_offset=0, near_far_db=0., ebn0_db=8.,
     """Reproducible chip-rate Monte Carlo trial; BER refers to desired user 0."""
     if not isinstance(symbols, int) or symbols < 1:
         raise ValueError("symbols must be a positive integer")
+    if not np.isfinite(ebn0_db) or (jammer_db is not None and not np.isfinite(jammer_db)):
+        raise ValueError("Eb/N0 and optional jammer level must be finite")
     codes = signatures(users, family, chip_offset)
     rng = np.random.default_rng(seed)
     bits = rng.integers(0, 2, (users, symbols), dtype=np.uint8)
